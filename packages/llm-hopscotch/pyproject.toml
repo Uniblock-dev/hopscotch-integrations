@@ -1,6 +1,6 @@
 [project]
 name = "llm-hopscotch"
-version = "0.1.0"
+version = "0.2.0"
 description = "LLM plugin for models served by Hopscotch"
 readme = "README.md"
 authors = [{name = "Hopscotch Labs"}]

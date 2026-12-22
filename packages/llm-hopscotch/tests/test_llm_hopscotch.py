@@ -310,3 +310,100 @@ def test_cli_refresh_command(httpx_mock):
         "Removed models: hopscotch/example/no-tools, hopscotch/example/vision-model"
         in out
     )
+
+
+EMBEDDINGS_URL = "https://api.hopscotchlabs.ai/v1/embeddings"
+
+
+def embedding_response(inputs, dims=3):
+    # Out of order on purpose: results must follow "index".
+    data = [
+        {"object": "embedding", "index": i, "embedding": [float(i)] * dims}
+        for i in range(len(inputs))
+    ]
+    return {"object": "list", "data": list(reversed(data)), "model": "m"}
+
+
+def add_embedding_responses(httpx_mock):
+    def callback(request):
+        body = json.loads(request.content)
+        return httpx.Response(200, json=embedding_response(body["input"]))
+
+    httpx_mock.add_callback(callback, url=EMBEDDINGS_URL, is_reusable=True)
+
+
+def hopscotch_embedding_ids():
+    return {
+        m.model_id
+        for m in llm.get_embedding_models()
+        if isinstance(m, llm_hopscotch.HopscotchEmbedding)
+    }
+
+
+def test_registers_embedding_models_from_listing(mock_models):
+    assert hopscotch_embedding_ids() == {"hopscotch/example/embedder"}
+    chat_ids = {m.model_id for m in llm.get_models()}
+    assert "hopscotch/example/embedder" not in chat_ids
+
+
+def test_embedding_models_fallback_without_key(monkeypatch, httpx_mock):
+    monkeypatch.delenv("HOPSCOTCH_API_KEY")
+    assert hopscotch_embedding_ids() == {
+        "hopscotch/" + name for name in llm_hopscotch.FALLBACK_EMBEDDING_MODELS
+    }
+    assert httpx_mock.get_requests() == []
+
+
+def test_embedding_models_fallback_when_download_fails(httpx_mock):
+    httpx_mock.add_exception(
+        httpx.ConnectError("offline"), url=MODELS_URL, is_reusable=True
+    )
+    assert "hopscotch/cohere/embed-english-v3.0" in hopscotch_embedding_ids()
+
+
+def test_embed_and_embed_multi(mock_models):
+    add_embedding_responses(mock_models)
+    model = llm.get_embedding_model("hopscotch/example/embedder")
+    assert model.embed("hello") == [0.0, 0.0, 0.0]
+
+    vectors = list(model.embed_multi(["a", "b", "c"], batch_size=2))
+    assert vectors == [[0.0] * 3, [1.0] * 3, [0.0] * 3]
+
+    requests = [r for r in mock_models.get_requests() if str(r.url) == EMBEDDINGS_URL]
+    bodies = [json.loads(r.content) for r in requests]
+    assert [b["input"] for b in bodies] == [["hello"], ["a", "b"], ["c"]]
+    assert all(b["model"] == "example/embedder" for b in bodies)
+    assert all(b["encoding_format"] == "float" for b in bodies)
+    assert "dimensions" not in bodies[0]
+    assert requests[0].headers["Authorization"] == "Bearer test-hopscotch-key"
+
+
+def test_embedding_batch_size():
+    model = llm_hopscotch.HopscotchEmbedding("hopscotch/x", "x")
+    assert model.batch_size == 96
+
+
+def test_embedding_dimensions(httpx_mock):
+    add_embedding_responses(httpx_mock)
+    model = llm_hopscotch.HopscotchEmbedding("hopscotch/x", "x", dimensions=256)
+    model.embed("hi")
+    body = json.loads(httpx_mock.get_requests(url=EMBEDDINGS_URL)[0].content)
+    assert body["dimensions"] == 256
+
+
+def test_embedding_error_is_model_error(httpx_mock):
+    httpx_mock.add_response(
+        url=EMBEDDINGS_URL, status_code=400, json={"error": {"message": "bad"}}
+    )
+    model = llm_hopscotch.HopscotchEmbedding("hopscotch/x", "x")
+    with pytest.raises(llm.ModelError, match="400"):
+        model.embed("hi")
+
+
+def test_cli_embed(mock_models):
+    add_embedding_responses(mock_models)
+    result = CliRunner().invoke(
+        cli, ["embed", "-m", "hopscotch/example/embedder", "-c", "hello"]
+    )
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.output) == [0.0, 0.0, 0.0]

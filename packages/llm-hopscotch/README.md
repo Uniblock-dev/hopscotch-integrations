@@ -1,6 +1,6 @@
 # llm-hopscotch
 
-[LLM](https://llm.datasette.io/) plugin for chat models served by [Hopscotch](https://hopscotchlabs.ai), an OpenAI-compatible LLM router.
+[LLM](https://llm.datasette.io/) plugin for chat and embedding models served by [Hopscotch](https://hopscotchlabs.ai), an OpenAI-compatible LLM router.
 
 ## Installation
 
@@ -50,6 +50,28 @@ llm -m hopscotch/z-ai/glm-5.3 -T llm_version "What version of LLM is this?" --td
 
 Some models, such as GLM, reason before they answer and use part of the token budget doing so.
 If you set `-o max_tokens`, leave room for that (200 or more).
+
+## Embeddings
+
+Embedding models are registered with the same `hopscotch/` prefix. They are the entries in
+`/v1/models` whose `uniblock.endpoint_families` contains `embeddings`. List them with:
+
+```bash
+llm embed-models | grep hopscotch
+```
+
+Embed a string, or a collection of files:
+
+```bash
+llm embed -m hopscotch/cohere/embed-english-v3.0 -c "Say hi"
+llm embed-multi docs --files docs '*.md' -m hopscotch/cohere/embed-english-v3.0 --store
+llm similar docs -c "how do I set an API key"
+```
+
+Without a key, or if the model list cannot be fetched, a short built-in list is registered instead:
+`cohere/embed-english-v3.0`, `cohere/embed-multilingual-v3.0`, `deepinfra/bge-m3`,
+`deepinfra/Qwen3-Embedding-8B` and `google-aistudio/gemini-embedding-001`. Texts are sent
+96 at a time.
 
 Documentation: https://docs.hopscotchlabs.ai
 

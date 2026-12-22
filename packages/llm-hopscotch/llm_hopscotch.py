@@ -9,9 +9,20 @@ from llm.default_plugins.openai_models import AsyncChat, Chat
 
 API_BASE = "https://api.hopscotchlabs.ai/v1"
 MODELS_URL = API_BASE + "/models"
+EMBEDDINGS_URL = API_BASE + "/embeddings"
 KEY_ALIAS = "hopscotch"
 KEY_ENV_VAR = "HOPSCOTCH_API_KEY"
 CACHE_TIMEOUT = 3600
+# Texts per /v1/embeddings request. Cohere models accept at most 96.
+EMBEDDING_BATCH_SIZE = 96
+# Registered when there is no key, or the model list cannot be fetched.
+FALLBACK_EMBEDDING_MODELS = [
+    "cohere/embed-english-v3.0",
+    "cohere/embed-multilingual-v3.0",
+    "deepinfra/bge-m3",
+    "deepinfra/Qwen3-Embedding-8B",
+    "google-aistudio/gemini-embedding-001",
+]
 
 
 class DownloadError(Exception):
@@ -51,14 +62,22 @@ def fetch_cached_json(url, path, cache_timeout, key):
         )
 
 
-def get_hopscotch_models(key, skip_cache=False):
+def _get_model_listing(key, skip_cache=False):
     data = fetch_cached_json(
         url=MODELS_URL,
         path=_cache_path(),
         cache_timeout=0 if skip_cache else CACHE_TIMEOUT,
         key=key,
     )
-    return [model for model in data["data"] if _is_chat_model(model)]
+    return data["data"]
+
+
+def get_hopscotch_models(key, skip_cache=False):
+    return [m for m in _get_model_listing(key, skip_cache) if _is_chat_model(m)]
+
+
+def get_hopscotch_embedding_models(key, skip_cache=False):
+    return [m for m in _get_model_listing(key, skip_cache) if _is_embedding_model(m)]
 
 
 def _details(model_definition):
@@ -75,6 +94,10 @@ def _is_chat_model(model_definition):
         # Minimal listings without endpoint metadata: assume chat.
         return True
     return "chat_completions" in families
+
+
+def _is_embedding_model(model_definition):
+    return "embeddings" in (_details(model_definition).get("endpoint_families") or [])
 
 
 def get_supports_images(model_definition):
@@ -106,6 +129,57 @@ class HopscotchAsyncChat(AsyncChat):
 
     def __str__(self):
         return f"Hopscotch: {self.model_id}"
+
+
+class HopscotchEmbedding(llm.EmbeddingModel):
+    needs_key = KEY_ALIAS
+    key_env_var = KEY_ENV_VAR
+    batch_size = EMBEDDING_BATCH_SIZE
+
+    def __init__(self, model_id, model_name, dimensions=None):
+        self.model_id = model_id
+        self.model_name = model_name
+        self.dimensions = dimensions
+
+    def embed_batch(self, items, *, key=None):
+        # Older LLM releases call embed_batch(items) and set self.key instead.
+        key = key or self.get_key()
+        body = {
+            "model": self.model_name,
+            "input": list(items),
+            "encoding_format": "float",
+        }
+        if self.dimensions:
+            body["dimensions"] = self.dimensions
+        response = httpx.post(
+            EMBEDDINGS_URL,
+            json=body,
+            headers={"Authorization": f"Bearer {key}"},
+            timeout=60,
+        )
+        if response.is_error:
+            raise llm.ModelError(
+                f"Hopscotch embeddings request failed ({response.status_code}): "
+                f"{response.text}"
+            )
+        data = sorted(response.json()["data"], key=lambda item: item["index"])
+        return ([float(x) for x in item["embedding"]] for item in data)
+
+    def __str__(self):
+        return f"Hopscotch: {self.model_id}"
+
+
+@llm.hookimpl
+def register_embedding_models(register):
+    names = FALLBACK_EMBEDDING_MODELS
+    key = llm.get_key("", KEY_ALIAS, KEY_ENV_VAR)
+    if key:
+        try:
+            names = [m["id"] for m in get_hopscotch_embedding_models(key)] or names
+        except DownloadError:
+            pass
+    for name in names:
+        register(HopscotchEmbedding(f"hopscotch/{name}", name))
 
 
 @llm.hookimpl
