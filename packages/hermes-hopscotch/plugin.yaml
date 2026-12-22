@@ -1,9 +1,9 @@
 name: hopscotch
 kind: model-provider
-version: 0.1.0
+version: 0.2.0
 description: Hopscotch, an OpenAI-compatible LLM router with 500+ models at provider rate-card prices.
 author: Hopscotch Labs
-requires_hermes: ">=1.0.6"
+requires_hermes: ">=1.0.9"
 requires_env:
   - name: HOPSCOTCH_API_KEY
     description: Hopscotch API key

@@ -6,6 +6,9 @@ Hopscotch is an OpenAI-compatible LLM router with 500+ models at provider rate-c
 This plugin adds it as the `hopscotch` provider. Requests go to
 `https://api.hopscotchlabs.ai/v1` as OpenAI Chat Completions, with streaming and tool calling.
 
+The plugin is built on `hermes_sdk`, the public Python plugin API, so it needs a Hermes Agent
+release that ships it (`requires_hermes: ">=1.0.9"`). Older releases skip the plugin.
+
 ## Install
 
 From the Hermes plugin catalog:
@@ -52,16 +55,17 @@ If that request fails, the picker shows a short built-in list instead.
 
 - Sends your prompts, tool schemas and `HOPSCOTCH_API_KEY` to `api.hopscotchlabs.ai`
   (or to `HOPSCOTCH_BASE_URL` when set).
-- Makes one authenticated `GET /v1/models` request when Hermes asks for the model list.
+- Makes one authenticated `GET /v1/models` request when Hermes asks for the model list,
+  and refuses redirects so the key stays with that host.
 - Registers no tools, hooks or middleware, reads no files, and starts no background processes.
 
 ## Tests
 
-From a Hermes Agent checkout with its virtualenv active:
+From a Hermes Agent checkout that ships `hermes_sdk`, with its virtualenv active:
 
 ```bash
 python -m pytest tests
-hermes plugins validate /path/to/hermes-hopscotch --install-deps
+hermes plugins validate /path/to/hermes-hopscotch --install-deps --require-sdk
 ```
 
 ## Docs

@@ -1,4 +1,4 @@
-"""Hopscotch provider profile for Hermes Agent.
+"""Hopscotch provider profile for Hermes Agent, declared through hermes_sdk.
 
 Sends OpenAI Chat Completions requests to https://api.hopscotchlabs.ai/v1 with the
 HOPSCOTCH_API_KEY bearer key. The model list comes from GET /v1/models; only rows whose
@@ -12,10 +12,8 @@ import threading
 import urllib.request
 from typing import Any
 
-from hermes_cli.urllib_security import open_credentialed_url
-from hermes_cli.version_info import hermes_user_agent
-from providers import register_provider
-from providers.base import ProviderProfile
+from hermes_sdk import ModelServices, Plugin
+from hermes_sdk.providers import ProviderProfile
 
 DEFAULT_BASE_URL = "https://api.hopscotchlabs.ai/v1"
 DEFAULT_MODEL = "z-ai/glm-5.3"
@@ -23,6 +21,17 @@ DEFAULT_MODEL = "z-ai/glm-5.3"
 # Catalog rows from the last successful fetch, read for context windows.
 _lock = threading.Lock()
 _models: dict[str, dict[str, Any]] = {}
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse every redirect, so the bearer key never follows one to another origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _open(request: urllib.request.Request, *, timeout: float):
+    return urllib.request.build_opener(_NoRedirect).open(request, timeout=timeout)
 
 
 def chat_models(items: Any) -> dict[str, dict[str, Any]]:
@@ -44,6 +53,10 @@ def chat_models(items: Any) -> dict[str, dict[str, Any]]:
 class HopscotchProfile(ProviderProfile):
     """Live chat-model list and context windows from the Hopscotch catalog."""
 
+    # Set from ModelServices.version when Hermes builds the profile. The API refuses
+    # urllib's default Python-urllib User-Agent with a 403.
+    user_agent = "HermesAgent"
+
     def fetch_models(
         self,
         *,
@@ -52,13 +65,12 @@ class HopscotchProfile(ProviderProfile):
         timeout: float = 8.0,
     ) -> list[str] | None:
         url = (base_url or self.base_url).rstrip("/") + "/models"
-        # The API refuses urllib's default Python-urllib User-Agent with a 403.
-        headers = {"Accept": "application/json", "User-Agent": hermes_user_agent("HermesAgent")}
+        headers = {"Accept": "application/json", "User-Agent": self.user_agent}
         request = urllib.request.Request(url, headers=headers)
         if api_key:
             request.add_header("Authorization", f"Bearer {api_key}")
         try:
-            with open_credentialed_url(request, timeout=timeout) as response:
+            with _open(request, timeout=timeout) as response:
                 payload = json.loads(response.read().decode())
         except Exception:
             return None
@@ -89,4 +101,12 @@ hopscotch = HopscotchProfile(
     fallback_models=(DEFAULT_MODEL, "z-ai/glm-5.3-flash", "anthropic/claude-haiku-5-5", "anthropic/claude-sonnet-5-5"),
 )
 
-register_provider(hopscotch)
+
+def build_profile(services: ModelServices) -> HopscotchProfile:
+    """The profile Hermes registers, identified as ``HermesAgent/<release>`` to the catalog."""
+    hopscotch.user_agent = f"HermesAgent/{services.version}"
+    return hopscotch
+
+
+plugin = Plugin()
+plugin.model_provider(build_profile)
