@@ -22,7 +22,7 @@ hermes plugins install Uniblock-dev/hopscotch-integrations/packages/hermes-hopsc
 
 ## API key
 
-Create a key at [hopscotchlabs.ai](https://hopscotchlabs.ai) and add it to `$HERMES_HOME/.env`:
+Create a key at [platform.hopscotchlabs.ai/keys](https://platform.hopscotchlabs.ai/keys) and add it to `$HERMES_HOME/.env`:
 
 ```bash
 HOPSCOTCH_API_KEY=your_key_here

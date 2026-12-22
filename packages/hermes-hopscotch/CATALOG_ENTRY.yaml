@@ -1,5 +1,3 @@
-# Draft for NousResearch/hermes-agent: add as plugin-catalog/hopscotch.yaml in one PR.
-# Do not submit until the repo below is public and sha is replaced with the commit to pin.
 name: hopscotch
 repo: https://github.com/Uniblock-dev/hopscotch-integrations
 sha: "f9c6aaf893896674bd06386f162be922153d512e"  # first published commit that contains this plugin
