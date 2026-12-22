@@ -2,7 +2,7 @@
 # Do not submit until the repo below is public and sha is replaced with the commit to pin.
 name: hopscotch
 repo: https://github.com/Uniblock-dev/hopscotch-integrations
-sha: "PLACEHOLDER_40_HEX_COMMIT_SHA"  # PLACEHOLDER: replace with the 40-hex commit of the monorepo to pin
+sha: "f9c6aaf893896674bd06386f162be922153d512e"  # first published commit that contains this plugin
 subdir: packages/hermes-hopscotch
 version: "0.1.0"
 title: "Hopscotch"
