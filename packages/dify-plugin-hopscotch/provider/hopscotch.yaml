@@ -2,7 +2,7 @@ provider: hopscotch
 label:
   en_US: Hopscotch
 description:
-  en_US: OpenAI-compatible LLM router. Enter a model id from the Hopscotch catalog, for example z-ai/glm-5.3.
+  en_US: OpenAI-compatible LLM router. Enter a model id from the Hopscotch catalog, for example z-ai/glm-5.3 for chat or cohere/embed-english-v3.0 for embeddings.
 icon_small:
   en_US: icon.svg
 icon_large:
@@ -15,6 +15,7 @@ help:
     en_US: https://platform.hopscotchlabs.ai/keys
 supported_model_types:
   - llm
+  - text-embedding
 configurate_methods:
   - customizable-model
 model_credential_schema:
@@ -22,7 +23,7 @@ model_credential_schema:
     label:
       en_US: Model Name
     placeholder:
-      en_US: Model id as provider/model, e.g. z-ai/glm-5.3
+      en_US: Model id as provider/model, e.g. z-ai/glm-5.3 or cohere/embed-english-v3.0
   credential_form_schemas:
     - variable: api_key
       label:
@@ -40,6 +41,9 @@ model_credential_schema:
       placeholder:
         en_US: https://api.hopscotchlabs.ai/v1
     - variable: context_size
+      show_on:
+        - variable: __model_type
+          value: llm
       label:
         en_US: Model context size
       type: text-input
@@ -48,12 +52,18 @@ model_credential_schema:
       placeholder:
         en_US: "128000"
     - variable: max_tokens_to_sample
+      show_on:
+        - variable: __model_type
+          value: llm
       label:
         en_US: Upper bound for max tokens
       type: text-input
       required: false
       default: "8192"
     - variable: function_calling_type
+      show_on:
+        - variable: __model_type
+          value: llm
       label:
         en_US: Function calling
       type: select
@@ -67,6 +77,9 @@ model_credential_schema:
           label:
             en_US: Not Support
     - variable: vision_support
+      show_on:
+        - variable: __model_type
+          value: llm
       label:
         en_US: Vision support
       type: select
@@ -79,8 +92,31 @@ model_credential_schema:
         - value: not_support
           label:
             en_US: Not Support
+    - variable: context_size
+      show_on:
+        - variable: __model_type
+          value: text-embedding
+      label:
+        en_US: Max tokens per text
+      type: text-input
+      required: false
+      default: "512"
+      placeholder:
+        en_US: "512"
+    - variable: max_chunks
+      show_on:
+        - variable: __model_type
+          value: text-embedding
+      label:
+        en_US: Max texts per request
+      type: text-input
+      required: false
+      default: "96"
+      placeholder:
+        en_US: "96"
 extra:
   python:
     provider_source: provider/hopscotch.py
     model_sources:
       - models/llm/llm.py
+      - models/text_embedding/text_embedding.py
