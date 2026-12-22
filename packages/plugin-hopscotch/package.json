@@ -77,7 +77,7 @@
     "pluginParameters": {
       "HOPSCOTCH_API_KEY": {
         "type": "string",
-        "description": "Hopscotch API key, from https://hopscotchlabs.ai.",
+        "description": "Hopscotch API key, from https://platform.hopscotchlabs.ai/keys.",
         "required": true,
         "sensitive": true
       },

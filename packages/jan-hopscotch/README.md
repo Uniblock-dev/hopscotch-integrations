@@ -18,7 +18,7 @@ Jan asks to grant two permissions: `providers` and
 
 ## Usage
 
-1. Get an API key at https://hopscotchlabs.ai.
+1. Get an API key at https://platform.hopscotchlabs.ai/keys.
 2. In **Settings > Extensions > Hopscotch**, paste it into **API key**. Jan
    stores it in the OS keyring.
 3. Pick a Hopscotch model, such as `z-ai/glm-5.3`, in the model picker.

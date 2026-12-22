@@ -10,7 +10,7 @@ npm install @hopscotchlabs/ai-sdk-provider ai
 
 ## Setup
 
-Get an API key at [hopscotchlabs.ai](https://hopscotchlabs.ai) and set it as an environment variable:
+Get an API key at [platform.hopscotchlabs.ai/keys](https://platform.hopscotchlabs.ai/keys) and set it as an environment variable:
 
 ```bash
 export HOPSCOTCH_API_KEY=...

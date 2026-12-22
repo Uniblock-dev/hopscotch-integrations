@@ -15,7 +15,7 @@ eliza plugins install @hopscotchlabs/plugin-hopscotch
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `HOPSCOTCH_API_KEY` | Yes | - | Hopscotch API key, from https://hopscotchlabs.ai |
+| `HOPSCOTCH_API_KEY` | Yes | - | Hopscotch API key, from https://platform.hopscotchlabs.ai/keys |
 | `HOPSCOTCH_BASE_URL` | No | `https://api.hopscotchlabs.ai/v1` | API base URL |
 | `HOPSCOTCH_SMALL_MODEL` | No | `z-ai/glm-5.3` | Model id for `TEXT_SMALL` |
 | `HOPSCOTCH_LARGE_MODEL` | No | `z-ai/glm-5.3` | Model id for `TEXT_LARGE` |

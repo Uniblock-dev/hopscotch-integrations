@@ -9,7 +9,7 @@ Source repository: https://github.com/Uniblock-dev/hopscotch-integrations/tree/m
 
 ## Setup
 
-1. Get an API key at https://hopscotchlabs.ai.
+1. Get an API key at https://platform.hopscotchlabs.ai/keys.
 2. In Dify, open **Settings > Model Provider**, find **Hopscotch** and click
    **Add Model**.
 3. Enter:

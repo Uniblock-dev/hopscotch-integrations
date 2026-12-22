@@ -12,7 +12,7 @@
       "required": true,
       "sensitive": true,
       "label": "API Key",
-      "help": "Hopscotch API key, from https://hopscotchlabs.ai.",
+      "help": "Hopscotch API key, from https://platform.hopscotchlabs.ai/keys.",
       "advanced": false,
       "autoEnableProvider": true
     },

@@ -3,7 +3,8 @@
 #
 # litellm_provider is 'openai' with an explicit api_base so the full
 # provider/model id (for example z-ai/glm-5.3) reaches the API unchanged.
-# Chat only: Hopscotch serves no embeddings, so there is no embedding entry.
+# Chat only. Hopscotch also serves embeddings at /v1/embeddings, but this
+# plugin has no embedding entry yet.
 chat:
   hopscotch:
     name: Hopscotch

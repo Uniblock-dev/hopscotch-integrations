@@ -117,7 +117,7 @@ export default definePluginEntry({
           providerId: PROVIDER_ID,
           methodId: "api-key",
           label: "Hopscotch API key",
-          hint: "API key from hopscotchlabs.ai",
+          hint: "API key from platform.hopscotchlabs.ai/keys",
           optionKey: "hopscotchApiKey",
           flagName: "--hopscotch-api-key",
           envVar: "HOPSCOTCH_API_KEY",

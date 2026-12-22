@@ -8,7 +8,7 @@ LangChain chat model integration for [Hopscotch](https://hopscotchlabs.ai), an O
 pip install -U langchain-hopscotch
 ```
 
-Set your API key (create one at https://hopscotchlabs.ai):
+Set your API key (create one at https://platform.hopscotchlabs.ai/keys):
 
 ```bash
 export HOPSCOTCH_API_KEY="your-api-key"

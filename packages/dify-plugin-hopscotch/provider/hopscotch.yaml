@@ -12,7 +12,7 @@ help:
   title:
     en_US: Get your API key from Hopscotch
   url:
-    en_US: https://hopscotchlabs.ai
+    en_US: https://platform.hopscotchlabs.ai/keys
 supported_model_types:
   - llm
 configurate_methods:

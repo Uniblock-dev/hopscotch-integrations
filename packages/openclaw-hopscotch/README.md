@@ -14,7 +14,7 @@ openclaw plugins install @hopscotchlabs/openclaw-hopscotch
 
 ## API key
 
-Create a key at [hopscotchlabs.ai](https://hopscotchlabs.ai), then either set it in the
+Create a key at [platform.hopscotchlabs.ai/keys](https://platform.hopscotchlabs.ai/keys), then either set it in the
 environment:
 
 ```bash

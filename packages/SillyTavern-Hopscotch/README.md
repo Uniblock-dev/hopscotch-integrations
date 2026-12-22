@@ -8,7 +8,7 @@ discovery and bearer key handling.
 ## Requirements
 
 - SillyTavern 1.20.0 or newer (until that release is out, the `staging` branch).
-- A Hopscotch API key: <https://hopscotchlabs.ai>
+- A Hopscotch API key: <https://platform.hopscotchlabs.ai/keys>
 
 ## Install
 

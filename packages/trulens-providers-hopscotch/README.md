@@ -8,7 +8,7 @@ A [TruLens](https://www.trulens.org/) feedback provider that runs evaluations th
 pip install trulens-providers-hopscotch
 ```
 
-Set your API key (create one at https://hopscotchlabs.ai):
+Set your API key (create one at https://platform.hopscotchlabs.ai/keys):
 
 ```bash
 export HOPSCOTCH_API_KEY="your-api-key"

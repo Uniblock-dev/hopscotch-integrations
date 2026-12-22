@@ -12,7 +12,7 @@ llm install llm-hopscotch
 
 ## Configuration
 
-You need an API key from https://hopscotchlabs.ai. Store it with:
+You need an API key from https://platform.hopscotchlabs.ai/keys. Store it with:
 
 ```bash
 llm keys set hopscotch

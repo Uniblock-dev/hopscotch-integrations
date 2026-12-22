@@ -36,7 +36,7 @@
         {
           "key": "apiKey",
           "title": "API key",
-          "description": "Your Hopscotch API key, from https://hopscotchlabs.ai",
+          "description": "Your Hopscotch API key, from https://platform.hopscotchlabs.ai/keys",
           "secret": true,
           "control": {
             "type": "input",

@@ -47,7 +47,7 @@ export const AUTH = { mode: 'bearer', required: true };
 export const LINKS = {
     documentationUrl: 'https://docs.hopscotchlabs.ai',
     supportUrl: 'https://hopscotchlabs.ai',
-    note: 'Create an API key at hopscotchlabs.ai.',
+    note: 'Create an API key at platform.hopscotchlabs.ai/keys.',
 };
 
 /** The definition passed to customProviders.register(). */
