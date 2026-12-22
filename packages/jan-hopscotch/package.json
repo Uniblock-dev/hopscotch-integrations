@@ -1,0 +1,82 @@
+{
+  "name": "jan-hopscotch",
+  "version": "0.1.0",
+  "description": "Jan extension that adds Hopscotch as a model provider",
+  "license": "MIT",
+  "author": "Hopscotch Labs",
+  "homepage": "https://docs.hopscotchlabs.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Uniblock-dev/hopscotch-integrations.git",
+    "directory": "packages/jan-hopscotch"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist/index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "jan": ">=0.8.0"
+  },
+  "jan": {
+    "id": "hopscotchlabs.hopscotch",
+    "displayName": "Hopscotch",
+    "description": "OpenAI-compatible LLM router with 500+ models at provider rate-card prices.",
+    "publisher": "Hopscotch Labs",
+    "apiVersion": "^1.0.0",
+    "main": "dist/index.js",
+    "permissions": [
+      "providers",
+      "network:api.hopscotchlabs.ai"
+    ],
+    "contributes": {
+      "settings": [
+        {
+          "key": "apiKey",
+          "title": "API key",
+          "description": "Your Hopscotch API key, from https://hopscotchlabs.ai",
+          "secret": true,
+          "control": {
+            "type": "input",
+            "placeholder": "Hopscotch API key",
+            "default": ""
+          }
+        }
+      ],
+      "providers": [
+        {
+          "id": "hopscotch",
+          "displayName": "Hopscotch",
+          "baseUrl": "https://api.hopscotchlabs.ai/v1",
+          "apiKeySetting": "apiKey",
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        }
+      ]
+    }
+  },
+  "workspaces": [
+    "vendor/jan/packages/extension-api",
+    "vendor/jan/packages/extension-runtime"
+  ],
+  "scripts": {
+    "vendor": "sh scripts/vendor-jan.sh",
+    "build:deps": "cd vendor/jan/packages/extension-api && bun run build && cd ../extension-runtime && bun run build",
+    "build": "tsc -p tsconfig.json && node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:live": "node test/live.mjs"
+  },
+  "devDependencies": {
+    "@janhq/extension-api": "workspace:*",
+    "@janhq/extension-runtime": "workspace:*",
+    "@types/node": "^22.10.0",
+    "rolldown": "1.0.0-beta.1",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}

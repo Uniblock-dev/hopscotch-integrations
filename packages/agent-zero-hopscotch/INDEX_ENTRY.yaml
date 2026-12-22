@@ -1,0 +1,11 @@
+# Draft for agent0ai/a0-plugins: add as plugins/hopscotch_provider/index.yaml in one PR.
+# Do not submit as is: a0-plugins requires plugin.yaml at the root of the `github` repository.
+# The plugin lives in packages/agent-zero-hopscotch of the monorepo below, so the index needs
+# its own repository (or a mirror of this folder) before this entry can be submitted.
+title: Hopscotch Provider
+description: Adds Hopscotch as an OpenAI-compatible chat provider. One key reaches 500+ models from many providers through https://api.hopscotchlabs.ai/v1, with streaming and tool calling. Chat only; pick another provider for embeddings.
+github: https://github.com/Uniblock-dev/hopscotch-integrations/tree/main/packages/agent-zero-hopscotch
+tags:
+  - llm
+  - provider
+  - integration

@@ -1,0 +1,31 @@
+# serializer version: 1
+# name: TestChatHopscotchStandard.test_serdes[serialized]
+  dict({
+    'id': list([
+      'langchain_hopscotch',
+      'chat_models',
+      'ChatHopscotch',
+    ]),
+    'kwargs': dict({
+      'api_base': 'https://api.hopscotchlabs.ai/v1',
+      'api_key': dict({
+        'id': list([
+          'HOPSCOTCH_API_KEY',
+        ]),
+        'lc': 1,
+        'type': 'secret',
+      }),
+      'max_retries': 2,
+      'max_tokens': 100,
+      'model_name': 'z-ai/glm-5.3',
+      'request_timeout': 60.0,
+      'stop': list([
+      ]),
+      'stream_usage': True,
+      'temperature': 0.0,
+    }),
+    'lc': 1,
+    'name': 'ChatHopscotch',
+    'type': 'constructor',
+  })
+# ---

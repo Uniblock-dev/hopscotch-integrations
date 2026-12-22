@@ -1,0 +1,104 @@
+{
+  "id": "hopscotch",
+  "name": "Hopscotch",
+  "description": "OpenAI-compatible LLM router with 500+ models at provider rate-card prices.",
+  "npmName": "@hopscotchlabs/plugin-hopscotch",
+  "version": "0.1.0",
+  "source": "store",
+  "tags": ["ai-provider", "llm", "hopscotch", "router", "chat", "embeddings"],
+  "config": {
+    "HOPSCOTCH_API_KEY": {
+      "type": "secret",
+      "required": true,
+      "sensitive": true,
+      "label": "API Key",
+      "help": "Hopscotch API key, from https://hopscotchlabs.ai.",
+      "advanced": false,
+      "autoEnableProvider": true
+    },
+    "HOPSCOTCH_BASE_URL": {
+      "type": "url",
+      "required": false,
+      "sensitive": false,
+      "default": "https://api.hopscotchlabs.ai/v1",
+      "label": "Base URL",
+      "help": "Base URL for the Hopscotch OpenAI-compatible API.",
+      "advanced": true
+    },
+    "HOPSCOTCH_SMALL_MODEL": {
+      "type": "string",
+      "required": false,
+      "sensitive": false,
+      "default": "z-ai/glm-5.3",
+      "label": "Small Model",
+      "help": "Model id for small text generation, as provider/model.",
+      "placeholder": "e.g., z-ai/glm-5.3",
+      "advanced": false
+    },
+    "HOPSCOTCH_LARGE_MODEL": {
+      "type": "string",
+      "required": false,
+      "sensitive": false,
+      "default": "z-ai/glm-5.3",
+      "label": "Large Model",
+      "help": "Model id for large text generation, as provider/model.",
+      "placeholder": "e.g., z-ai/glm-5.3",
+      "advanced": false
+    },
+    "HOPSCOTCH_EMBEDDING_MODEL": {
+      "type": "string",
+      "required": false,
+      "sensitive": false,
+      "default": "cohere/embed-english-v3.0",
+      "label": "Embedding Model",
+      "help": "Model id for text embeddings, as provider/model.",
+      "placeholder": "e.g., cohere/embed-english-v3.0",
+      "advanced": false
+    },
+    "HOPSCOTCH_EMBEDDING_DIMENSIONS": {
+      "type": "number",
+      "required": false,
+      "sensitive": false,
+      "default": 1024,
+      "label": "Embedding Dimensions",
+      "help": "Output size of the embedding model. Must match the model, for example 1024 for cohere/embed-english-v3.0.",
+      "advanced": true
+    },
+    "HOPSCOTCH_EXPERIMENTAL_TELEMETRY": {
+      "type": "boolean",
+      "required": false,
+      "sensitive": false,
+      "default": false,
+      "label": "Experimental Telemetry",
+      "help": "Enable AI SDK telemetry.",
+      "advanced": true
+    },
+    "HOPSCOTCH_BROWSER_BASE_URL": {
+      "type": "url",
+      "required": false,
+      "sensitive": false,
+      "label": "Browser Base URL",
+      "help": "Browser-only proxy base URL. Do not expose API keys in browser clients.",
+      "advanced": true
+    }
+  },
+  "render": {
+    "visible": true,
+    "pinTo": [],
+    "style": "card",
+    "icon": "Route",
+    "group": "ai-provider",
+    "groupOrder": 0,
+    "actions": ["enable", "configure"]
+  },
+  "resources": {
+    "homepage": "https://hopscotchlabs.ai",
+    "repository": "https://github.com/Uniblock-dev/hopscotch-integrations/tree/main/packages/plugin-hopscotch",
+    "setupGuideUrl": "https://docs.hopscotchlabs.ai"
+  },
+  "dependsOn": [],
+  "channels": [],
+  "shortIds": [],
+  "kind": "plugin",
+  "subtype": "ai-provider"
+}

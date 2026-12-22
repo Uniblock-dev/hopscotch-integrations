@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: "hopscotchlabs"
+name: "hopscotch"
+label:
+  en_US: "Hopscotch"
+description:
+  en_US: "OpenAI-compatible LLM router with 500+ models at provider rate-card prices."
+created_at: "2026-12-17T00:00:00Z"
+icon: icon.svg
+tags:
+  - "other"
+resource:
+  memory: 1048576
+  permission:
+    model:
+      enabled: true
+      llm: true
+plugins:
+  models:
+    - "provider/hopscotch.yaml"
+meta:
+  version: 0.0.1
+  arch:
+    - "amd64"
+    - "arm64"
+  minimum_dify_version: "1.0.0"
+  runner:
+    language: "python"
+    version: "3.12"
+    entrypoint: "main"
+privacy: "./PRIVACY.md"
+repo: https://github.com/Uniblock-dev/hopscotch-integrations/tree/main/packages/dify-plugin-hopscotch
+network:
+  domains:
+    - api.hopscotchlabs.ai

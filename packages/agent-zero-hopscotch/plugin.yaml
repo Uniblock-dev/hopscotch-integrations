@@ -1,0 +1,5 @@
+name: hopscotch_provider
+title: Hopscotch Provider
+description: Adds Hopscotch, an OpenAI-compatible LLM router with 500+ models at provider rate-card prices, as a chat provider in Agent Zero.
+version: 1.0.0
+always_enabled: true

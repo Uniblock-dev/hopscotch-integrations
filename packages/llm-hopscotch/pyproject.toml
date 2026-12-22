@@ -1,0 +1,29 @@
+[project]
+name = "llm-hopscotch"
+version = "0.1.0"
+description = "LLM plugin for models served by Hopscotch"
+readme = "README.md"
+authors = [{name = "Hopscotch Labs"}]
+license = "MIT"
+requires-python = ">=3.11"
+classifiers = []
+dependencies = [
+    "llm>=0.34",
+    "httpx",
+]
+
+[project.urls]
+Homepage = "https://github.com/Uniblock-dev/hopscotch-integrations/tree/main/packages/llm-hopscotch"
+Changelog = "https://github.com/Uniblock-dev/hopscotch-integrations/releases"
+Issues = "https://github.com/Uniblock-dev/hopscotch-integrations/issues"
+Documentation = "https://docs.hopscotchlabs.ai"
+
+[project.entry-points.llm]
+hopscotch = "llm_hopscotch"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = ["pytest", "pytest-httpx"]

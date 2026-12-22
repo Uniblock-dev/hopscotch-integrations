@@ -1,0 +1,191 @@
+---
+title: Hopscotch
+description: Hopscotch Provider for the AI SDK
+---
+
+# Hopscotch
+
+[Hopscotch](https://hopscotchlabs.ai) is an OpenAI-compatible API that routes chat completion and embedding requests to models from many providers through one API key. The Hopscotch provider for the AI SDK supports:
+
+- **Chat models**: Any model id returned by the Hopscotch models endpoint, in `provider/model` form
+- **Streaming**: Text streaming with `streamText`
+- **Tool calling**: Function tools with `generateText` and `streamText`
+- **Structured output**: `Output.object` and `generateObject` with a Zod schema
+- **Embedding models**: `embed` and `embedMany` through `POST /v1/embeddings`
+
+Learn more in the [Hopscotch Documentation](https://docs.hopscotchlabs.ai).
+
+## Setup
+
+The Hopscotch provider is available in the `@hopscotchlabs/ai-sdk-provider` module. You can install it with:
+
+<InstallPackages packages="@hopscotchlabs/ai-sdk-provider" />
+
+## Provider Instance
+
+You can import the default provider instance `hopscotch` from `@hopscotchlabs/ai-sdk-provider`. It reads the API key from the `HOPSCOTCH_API_KEY` environment variable:
+
+```ts
+import { hopscotch } from '@hopscotchlabs/ai-sdk-provider';
+```
+
+If you need a customized setup, use `createHopscotch` and create a provider instance with your settings:
+
+```ts
+import { createHopscotch } from '@hopscotchlabs/ai-sdk-provider';
+
+const hopscotch = createHopscotch({
+  apiKey: 'YOUR_HOPSCOTCH_API_KEY',
+});
+```
+
+You can use the following optional settings to customize the Hopscotch provider instance:
+
+- **apiKey** _string_
+
+  API key that is sent using the `Authorization` header.
+  It defaults to the `HOPSCOTCH_API_KEY` environment variable.
+
+- **baseURL** _string_
+
+  Use a different URL prefix for API calls.
+  The default prefix is `https://api.hopscotchlabs.ai/v1`.
+
+- **headers** _Record&lt;string,string&gt;_
+
+  Custom headers to include in the requests.
+
+- **fetch** _(input: RequestInfo, init?: RequestInit) => Promise&lt;Response&gt;_
+
+  Custom [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) implementation.
+  You can use it as a middleware to intercept requests,
+  or to provide a custom fetch implementation for e.g. testing.
+
+You can obtain your Hopscotch API key at [hopscotchlabs.ai](https://hopscotchlabs.ai).
+
+## Language Models
+
+You can create Hopscotch chat models using the provider instance. The first argument is the model id:
+
+```ts
+const model = hopscotch('z-ai/glm-5.3');
+```
+
+`hopscotch.languageModel()` and `hopscotch.chatModel()` return the same chat model:
+
+```ts
+const model = hopscotch.chatModel('anthropic/claude-haiku-5-5');
+```
+
+Model ids use the `provider/model` form. The full list of available models is returned by `GET https://api.hopscotchlabs.ai/v1/models`.
+
+## Embedding Models
+
+You can create Hopscotch embedding models with `hopscotch.embeddingModel()`:
+
+```ts
+const model = hopscotch.embeddingModel('cohere/embed-english-v3.0');
+```
+
+Embedding models list `embeddings` in `uniblock.endpoint_families` in the models endpoint. Examples: `cohere/embed-english-v3.0` (1024 dimensions), `deepinfra/bge-m3` (1024 dimensions) and `google-aistudio/gemini-embedding-001` (3072 dimensions). To request a size, pass `providerOptions: { hopscotch: { dimensions: 256 } }`; models with a fixed size, such as `google-aistudio/gemini-embedding-001`, ignore it.
+
+This package does not support image models. Calling `imageModel` throws a `NoSuchModelError`.
+
+## Examples
+
+### `generateText`
+
+```ts
+import { hopscotch } from '@hopscotchlabs/ai-sdk-provider';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: hopscotch('z-ai/glm-5.3'),
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+### `streamText`
+
+```ts
+import { hopscotch } from '@hopscotchlabs/ai-sdk-provider';
+import { streamText } from 'ai';
+
+const result = streamText({
+  model: hopscotch('z-ai/glm-5.3'),
+  prompt: 'Write a short story about a robot.',
+});
+
+for await (const textPart of result.textStream) {
+  process.stdout.write(textPart);
+}
+```
+
+### Tool Calling
+
+```ts
+import { hopscotch } from '@hopscotchlabs/ai-sdk-provider';
+import { generateText, isStepCount, tool } from 'ai';
+import { z } from 'zod';
+
+const result = await generateText({
+  model: hopscotch('z-ai/glm-5.3'),
+  prompt: 'What is the weather in Paris?',
+  tools: {
+    getWeather: tool({
+      description: 'Get the current weather for a city',
+      inputSchema: z.object({ city: z.string() }),
+      execute: async ({ city }) => ({ city, tempC: 18, condition: 'cloudy' }),
+    }),
+  },
+  stopWhen: isStepCount(2),
+});
+
+console.log(result.text);
+```
+
+### Structured Output
+
+```ts
+import { hopscotch } from '@hopscotchlabs/ai-sdk-provider';
+import { generateText, Output } from 'ai';
+import { z } from 'zod';
+
+const { output } = await generateText({
+  model: hopscotch('z-ai/glm-5.3'),
+  output: Output.object({
+    schema: z.object({
+      name: z.string(),
+      capital: z.string(),
+    }),
+  }),
+  prompt: 'Give the name and capital of France.',
+});
+
+console.log(output);
+```
+
+### Embeddings
+
+```ts
+import { hopscotch } from '@hopscotchlabs/ai-sdk-provider';
+import { embed, embedMany } from 'ai';
+
+const { embedding } = await embed({
+  model: hopscotch.embeddingModel('cohere/embed-english-v3.0'),
+  value: 'sunny day at the beach',
+});
+
+const { embeddings } = await embedMany({
+  model: hopscotch.embeddingModel('cohere/embed-english-v3.0'),
+  values: ['sunny day at the beach', 'rainy afternoon in the city'],
+});
+```
+
+## Additional Resources
+
+- [Hopscotch Provider Repository](https://github.com/Uniblock-dev/hopscotch-integrations/tree/main/packages/ai-sdk-provider)
+- [Hopscotch Documentation](https://docs.hopscotchlabs.ai)
+- [Hopscotch Website](https://hopscotchlabs.ai)

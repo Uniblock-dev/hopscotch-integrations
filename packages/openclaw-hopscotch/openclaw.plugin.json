@@ -1,0 +1,40 @@
+{
+  "id": "hopscotch",
+  "name": "Hopscotch",
+  "description": "OpenAI-compatible LLM router with 500+ models at provider rate-card prices.",
+  "categories": ["models"],
+  "activation": { "onStartup": false },
+  "enabledByDefault": false,
+  "providers": ["hopscotch"],
+  "providerNames": { "hopscotch": "Hopscotch" },
+  "providerEndpoints": [
+    { "endpointClass": "hopscotch", "hosts": ["api.hopscotchlabs.ai"] }
+  ],
+  "modelCatalog": {
+    "discovery": { "hopscotch": "runtime" }
+  },
+  "setup": {
+    "providers": [{ "id": "hopscotch", "envVars": ["HOPSCOTCH_API_KEY"] }]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "hopscotch",
+      "method": "api-key",
+      "choiceId": "hopscotch-api-key",
+      "choiceLabel": "Hopscotch API key",
+      "groupId": "hopscotch",
+      "groupLabel": "Hopscotch",
+      "groupHint": "API key",
+      "optionKey": "hopscotchApiKey",
+      "cliFlag": "--hopscotch-api-key",
+      "cliOption": "--hopscotch-api-key <key>",
+      "cliDescription": "Hopscotch API key",
+      "onboardingScopes": ["text-inference"]
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

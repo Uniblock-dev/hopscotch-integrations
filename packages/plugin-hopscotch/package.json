@@ -1,0 +1,141 @@
+{
+  "name": "@hopscotchlabs/plugin-hopscotch",
+  "version": "0.1.0",
+  "description": "elizaOS plugin for Hopscotch, an OpenAI-compatible LLM router",
+  "type": "module",
+  "main": "dist/node/index.node.js",
+  "module": "dist/node/index.node.js",
+  "types": "dist/types/index.d.ts",
+  "browser": "dist/browser/index.browser.js",
+  "author": "Hopscotch Labs",
+  "license": "MIT",
+  "homepage": "https://docs.hopscotchlabs.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Uniblock-dev/hopscotch-integrations.git",
+    "directory": "packages/plugin-hopscotch"
+  },
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "hopscotch",
+    "llm"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "browser": "./dist/browser/index.browser.js",
+      "node": "./dist/node/index.node.js",
+      "import": "./dist/node/index.node.js",
+      "default": "./dist/node/index.node.js"
+    }
+  },
+  "files": [
+    "dist",
+    "auto-enable.ts",
+    "registry-entry.json"
+  ],
+  "elizaos": {
+    "plugin": {
+      "autoEnableModule": "./auto-enable.ts",
+      "capabilities": [
+        "text-large",
+        "text-small",
+        "text-embedding"
+      ]
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^2.0.51",
+    "ai": "^6.0.23"
+  },
+  "peerDependencies": {
+    "@elizaos/core": "^2.0.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.14",
+    "@types/node": "^24",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.4",
+    "@elizaos/core": "2.0.5"
+  },
+  "scripts": {
+    "build": "bun run build.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:check": "bunx @biomejs/biome check . --no-errors-on-unmatched",
+    "format": "bunx @biomejs/biome format --write .",
+    "test": "vitest run",
+    "test:live": "bun test/live.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "HOPSCOTCH_API_KEY": {
+        "type": "string",
+        "description": "Hopscotch API key, from https://hopscotchlabs.ai.",
+        "required": true,
+        "sensitive": true
+      },
+      "HOPSCOTCH_BASE_URL": {
+        "type": "string",
+        "description": "Base URL for the Hopscotch OpenAI-compatible API.",
+        "required": false,
+        "default": "https://api.hopscotchlabs.ai/v1",
+        "sensitive": false
+      },
+      "HOPSCOTCH_SMALL_MODEL": {
+        "type": "string",
+        "description": "Model id for TEXT_SMALL, as provider/model.",
+        "required": false,
+        "default": "z-ai/glm-5.3",
+        "sensitive": false
+      },
+      "HOPSCOTCH_LARGE_MODEL": {
+        "type": "string",
+        "description": "Model id for TEXT_LARGE, as provider/model.",
+        "required": false,
+        "default": "z-ai/glm-5.3",
+        "sensitive": false
+      },
+      "HOPSCOTCH_EMBEDDING_MODEL": {
+        "type": "string",
+        "description": "Model id for TEXT_EMBEDDING and TEXT_EMBEDDING_BATCH, as provider/model.",
+        "required": false,
+        "default": "cohere/embed-english-v3.0",
+        "sensitive": false
+      },
+      "HOPSCOTCH_EMBEDDING_DIMENSIONS": {
+        "type": "number",
+        "description": "Output size of the embedding model. Must match the model, for example 1024 for cohere/embed-english-v3.0 or 3072 for google-aistudio/gemini-embedding-001.",
+        "required": false,
+        "default": 1024,
+        "sensitive": false
+      },
+      "HOPSCOTCH_EXPERIMENTAL_TELEMETRY": {
+        "type": "boolean",
+        "description": "Enable AI SDK telemetry.",
+        "required": false,
+        "default": false,
+        "sensitive": false
+      },
+      "HOPSCOTCH_BROWSER_BASE_URL": {
+        "type": "string",
+        "description": "Browser-only proxy base URL. Do not expose API keys in browser clients.",
+        "required": false,
+        "sensitive": false
+      }
+    }
+  },
+  "eliza": {
+    "platforms": [
+      "browser",
+      "node"
+    ],
+    "runtime": "both"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "@hopscotchlabs/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible LLM router with 500+ models at provider rate-card prices.",
+  "license": "MIT",
+  "author": "Hopscotch Labs",
+  "homepage": "https://docs.hopscotchlabs.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Uniblock-dev/hopscotch-integrations.git",
+    "directory": "packages/ai-sdk-provider"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel-ai",
+    "provider",
+    "hopscotch",
+    "llm"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "HOPSCOTCH_LIVE=1 vitest run test/live.test.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.107",
+    "@ai-sdk/provider": "^4.0.42",
+    "@ai-sdk/provider-utils": "^5.0.94"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ai": "^7.1.10",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

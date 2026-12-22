@@ -1,0 +1,44 @@
+[build-system]
+build-backend = "poetry.core.masonry.api"
+requires = [
+  "poetry-core>=2.0.0",
+]
+
+[project]
+name = "trulens-providers-hopscotch"
+version = "0.1.0"
+description = "A TruLens extension package adding Hopscotch support for LLM App evaluation."
+authors = [{ name = "Hopscotch Labs" }]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Development Status :: 3 - Alpha",
+]
+dependencies = [
+  "trulens-core>=2.0.0,<3.0.0",
+  "trulens-feedback>=2.0.0,<3.0.0",
+  "trulens-providers-openai>=2.0.0,<3.0.0",
+  "openai>=1.52.1,<2.0.0",
+]
+
+[project.urls]
+homepage = "https://hopscotchlabs.ai"
+documentation = "https://docs.hopscotchlabs.ai"
+repository = "https://github.com/Uniblock-dev/hopscotch-integrations/tree/main/packages/trulens-providers-hopscotch"
+
+[tool.poetry]
+packages = [
+  { include = "trulens" },
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+markers = [
+  "optional: tests that need optional packages (TruLens convention)",
+  "live: tests that call the live Hopscotch API (need HOPSCOTCH_API_KEY)",
+]
